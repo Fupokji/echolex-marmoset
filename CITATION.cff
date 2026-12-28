@@ -1,0 +1,58 @@
+cff-version: 1.2.0
+message: "If you use the relabelled annotations, please cite this repository and the original MarmAudio dataset and paper."
+title: "EchoLex: relabelled MarmAudio annotations and negative-result report"
+abstract: >-
+  A full-archive search of the MarmAudio common marmoset dataset
+  (871,045 clips) for unrecognised acoustic units, sub-call components,
+  and combination patterns, plus derived relabelled annotations with
+  model-confidence tiers (empirically checked against held-out dates)
+  for every clip. Headline result is negative: no new discrete call
+  type, no discrete reusable sub-call component set, and no new
+  combination rule was found with the representations and methods
+  tested. Predicted labels are derived predictions, not ground truth.
+authors:
+  - name: Fupokji
+version: "1.0"
+date-released: 2026-12-28
+license: CC-BY-4.0
+repository-code: "https://github.com/Fupokji/echolex-marmoset"
+keywords:
+  - bioacoustics
+  - common marmoset
+  - MarmAudio
+  - vocal repertoire
+  - derived annotations
+  - negative result
+references:
+  - type: dataset
+    title: "MarmAudio: A large annotated dataset of the common marmoset vocal repertoire"
+    doi: "10.5281/zenodo.10997563"
+    authors:
+      - family-names: Lamothe
+        given-names: Charly
+      - family-names: Obliger-Debouche
+        given-names: Manon
+  - type: article
+    title: "A large annotated dataset of vocalizations by common marmosets"
+    journal: "Scientific Data"
+    volume: 12
+    issue: 782
+    year: 2025
+    doi: "10.1038/s41597-025-04951-8"
+    authors:
+      - family-names: Lamothe
+        given-names: Charly
+      - family-names: Obliger-Debouche
+        given-names: Manon
+      - family-names: Best
+        given-names: Paul
+      - family-names: Trapeau
+        given-names: Régis
+      - family-names: Ravel
+        given-names: Sabrina
+      - family-names: Artières
+        given-names: Thierry
+      - family-names: Marxer
+        given-names: Ricard
+      - family-names: Belin
+        given-names: Pascal

@@ -1,8 +1,28 @@
 # EchoLex: relabelled MarmAudio annotations and negative-result report
 
+[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](LICENSE)
+[![Release](https://img.shields.io/badge/release-v1.0-blue.svg)](https://github.com/Fupokji/echolex-marmoset/releases/tag/v1.0)
+[![Clips](https://img.shields.io/badge/clips-871%2C045-green.svg)](#contents)
+
 A full-archive search of the MarmAudio common marmoset dataset (871,045 clips)
 for unrecognised acoustic units, sub-call components, and combination
 patterns — plus a relabelled annotation table for every clip.
+
+## Table of contents
+
+- [Headline result](#headline-result)
+- [Contents](#contents)
+- [Quick start](#quick-start)
+- [Key findings](#key-findings)
+- [Source data — cite the originals](#source-data--cite-the-originals)
+- [Methods summary (relabelling)](#methods-summary-relabelling)
+- [Column definitions](#column-definitions-relabelled_allcsvgz)
+- [Usage warnings](#usage-warnings)
+- [How to cite](#how-to-cite)
+- [AI-assistance disclosure](#ai-assistance-disclosure)
+- [Licence](#licence)
+
+## Headline result
 
 **Headline result (negative):** no new discrete call type, no discrete
 reusable sub-call component set, and no new combination rule was found.
@@ -13,7 +33,8 @@ roughly ≥0.05% of generic clips would very likely have been detected.
 
 ## Contents
 
-- `relabelled_all.csv.gz` — predicted label + calibrated confidence for all
+- `relabelled_all.csv.gz` — predicted label + model-confidence tiers
+  (empirically checked against held-out dates) for all
   871,045 clips (see column definitions below). Download from the
   [v1.0 release](https://github.com/Fupokji/echolex-marmoset/releases/tag/v1.0)
   (38 MB, too large for the repo file listing).
@@ -21,6 +42,40 @@ roughly ≥0.05% of generic clips would very likely have been detected.
 - `echolex-full-report.pdf` — 21-page full report (methods, every avenue,
   detection power, loopholes).
 - `checksums.sha256` — SHA-256 checksums.
+
+## Quick start
+
+Download `relabelled_all.csv.gz` from the
+[v1.0 release](https://github.com/Fupokji/echolex-marmoset/releases/tag/v1.0),
+then in Python:
+
+```python
+import pandas as pd
+
+df = pd.read_csv("relabelled_all.csv.gz", compression="gzip")
+print(df.shape)  # (871045, 18)
+
+# High-confidence relabels of generic clips only (recommended threshold)
+generic = df[df["original_label"] == "Vocalization"]
+confident = generic[generic["confidence"] >= 0.95]
+print(len(confident))  # 156222
+print(confident["predicted_label"].value_counts())
+```
+
+Keep generic clips below your threshold as their own category — do not
+force-label them (see [Usage warnings](#usage-warnings)).
+
+## Key findings
+
+| Question | Result |
+|---|---|
+| New discrete call type in generic clips? | None found; a coherent type at ≥~0.05% of generic clips would very likely have been detected |
+| Discrete reusable sub-call components? | No — shared graded ingredients, no discrete recombined vocabulary |
+| New combination / sequence rule? | No — colony-level patterns mostly confirm published work; Trill–Tsik coupling collapses after relabelling / overlap exclusion |
+| Tsik–Seep–Trill boundary | Distinct cores with a genuine intermediate zone |
+| Relabelling quality | 93.2% accuracy on held-out dates (52,721 clips); Seep weakest (71.1%) |
+| Fine-temporal features | Raise classification 90.8% → 96.5%; no discrete motifs survive confound control |
+| Dataset warnings | 2022 generic-share regime shift; clip duration leaks the label |
 
 ## Source data — cite the originals
 
@@ -40,8 +95,9 @@ Native 96 kHz band-spectrogram representation (64 log bands, 500 Hz–48 kHz
 × 64 time frames, per-clip normalised) for all 871,045 clips; logistic
 classifier trained on specific-label clips with strict whole-date holdout
 (93.2% accuracy on 52,721 held-out-date clips; Seep weakest at 71.1%).
-Confidence is calibrated against the original (model-assigned, noisy)
-labels: ECE 0.008; tier A (≥0.99) agreed with original labels 99.5% on
+Model-confidence tiers were empirically checked against the original
+(model-assigned, noisy) labels on held-out dates: ECE 0.008 against those
+labels; tier A (≥0.99) agreed with original labels 99.5% on
 held-out dates. True accuracy on generic clips per tier will be lower,
 because generic clips are harder and the reference labels contain errors
 (expert-review error up to ~21% for Seep).
@@ -84,6 +140,16 @@ because generic clips are harder and the reference labels contain errors
   they are not human ground truth. No caller identity, behaviour, or
   context exists per clip, so no vocabulary/grammar/meaning claims are
   supported.
+
+## How to cite
+
+If you use the relabelled annotations, cite this repository (see
+`CITATION.cff` — GitHub's "Cite this repository" button) **and** the
+original MarmAudio dataset and paper:
+
+- MarmAudio dataset, Zenodo concept DOI: 10.5281/zenodo.10997563
+- Lamothe, Obliger-Debouche et al. (2025), *Scientific Data* 12:782.
+  DOI: 10.1038/s41597-025-04951-8
 
 ## AI-assistance disclosure
 
