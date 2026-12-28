@@ -14,7 +14,9 @@ roughly ≥0.05% of generic clips would very likely have been detected.
 ## Contents
 
 - `relabelled_all.csv.gz` — predicted label + calibrated confidence for all
-  871,045 clips (see column definitions below).
+  871,045 clips (see column definitions below). Download from the
+  [v1.0 release](https://github.com/Fupokji/echolex-marmoset/releases/tag/v1.0)
+  (38 MB, too large for the repo file listing).
 - `echolex-report-short.pdf` — 3-page summary report.
 - `echolex-full-report.pdf` — 21-page full report (methods, every avenue,
   detection power, loopholes).
