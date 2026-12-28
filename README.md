@@ -153,11 +153,7 @@ original MarmAudio dataset and paper:
 
 ## AI-assistance disclosure
 
-Analysis code, statistics, literature checks and report drafting were done
-by an AI agent (Muse) directed by the student, who set the question,
-design decisions and pivots. Negative results and failed validations were
-reported before write-up. Anyone assessing this work should treat the AI
-as a research assistant whose output the student directed.
+AI assisted heavily with this research and was directed by a student. 
 
 ## Licence
 
