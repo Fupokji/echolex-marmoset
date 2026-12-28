@@ -1,0 +1,14 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+SPDX-License-Identifier: CC-BY-4.0
+Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+You are free to share and adapt this material for any purpose, even
+commercially, provided you give appropriate credit, provide a link to
+the licence, and indicate if changes were made.
+
+Attribution: This repository contains a derivative analysis of the
+MarmAudio dataset (Lamothe, Obliger-Debouche et al., Scientific Data
+12:782, 2025; dataset DOI 10.5281/zenodo.10997563; paper DOI
+10.1038/s41597-025-04951-8), which is distributed under CC BY 4.0.
+The original audio is not redistributed here. Cite the original
+dataset and paper in any reuse, in addition to this repository.

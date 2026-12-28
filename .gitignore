@@ -1,0 +1,19 @@
+# Secrets / credentials — never commit
+.env
+.env.*
+*.env
+credentials*
+*secret*
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+.netrc
+.aws/
+.ssh/
+*.token
+# Local / OS junk
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
